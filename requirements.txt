@@ -1,0 +1,7 @@
+flask
+gunicorn
+tensorflow-cpu==2.12.0
+numpy
+pillow
+python-dotenv
+pymongo

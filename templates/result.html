@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Classification Result</title>
+</head>
+<body>
+    <h1>Result</h1>
+
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}" width="300" alt="uploaded image">
+
+    <h3>Top Predictions</h3>
+    <ul>
+        {% for label, prob in results %}
+            <li>{{ label }} — {{ '%.2f'|format(prob * 100) }}%</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <h3>Was the top prediction correct?</h3>
+
+    <form action="{{ url_for('feedback') }}" method="post">
+
+        <input type="hidden" name="prediction_id" value="{{ prediction_id }}">
+
+        <label>
+            <input type="radio" name="feedback_label" value="correct" required>
+            Correct
+        </label>
+
+        <label style="margin-left:20px;">
+            <input type="radio" name="feedback_label" value="wrong" required>
+            Wrong
+        </label>
+
+        <div style="margin-top:10px;">
+            <label for="comment">Optional comment:</label><br>
+            <input type="text" id="comment" name="comment" placeholder="e.g., 'Actually this is a dog'" style="width:60%;">
+        </div>
+
+        <div style="margin-top:12px;">
+            <button type="submit">Submit Feedback</button>
+        </div>
+    </form>
+
+    <hr>
+    <a href="{{ url_for('index') }}">Classify another image</a>
+</body>
+</html>
+
